@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public and private user data for artists and buyers.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["artist", "buyer"] },
+        "bio": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "social": {
+          "type": "object",
+          "properties": {
+            "instagram": { "type": "string" },
+            "twitter": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role"]
+    },
+    "Artwork": {
+      "title": "Artwork Listing",
+      "description": "Art pieces listed for sale by artists.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "artistId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "artistId", "title", "price", "image"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Transactions and custom commissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "type": { "type": "string", "enum": ["listing", "custom"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "in-progress", "delivered", "completed", "cancelled"] },
+        "price": { "type": "number" },
+        "customerNote": { "type": "string" },
+        "referenceImage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerId", "artistId", "status", "price", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct communications between users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "image": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "text", "timestamp"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Feedback for artists.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "authorId", "targetId", "rating"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "artworks/{artworkId}": {
+      "schema": "Artwork",
+      "description": "All artworks listed for sale."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "All orders and commissions."
+    },
+    "chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a chat."
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "User reviews for artists."
+    }
+  }
+}
